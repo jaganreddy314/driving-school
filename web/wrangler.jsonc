@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers (static assets), same setup as JK Bhairavi.
+  // Connect the repo in Cloudflare → Workers & Pages, root directory "web",
+  // build command "npm run build", and add VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY.
+  "name": "driving-school",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

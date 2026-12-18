@@ -1,0 +1,332 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+/* `dark:` follows the in-app toggle first, then the device setting. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* Desktop sidebar from 760px up; phones get the top bar and bottom tab bar below it. */
+@theme {
+  --breakpoint-desk: 47.5rem;
+}
+
+/* All colours are tokens so light/dark swap in one place. */
+:root {
+  color-scheme: light;
+  --page: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f2f4f7;   /* subtle fills, hover, neutral tags */
+  --hover: #f9fafb;       /* table header, row hover */
+  --track: #eef0f3;       /* segmented control and bar tracks */
+  --ink: #101828;
+  --ink-2: #475467;
+  --muted: #667085;
+  --faint: #98a2b3;
+  --line: #e4e7ec;
+  --line-2: #f2f4f7;      /* dividers between rows */
+  --input-line: #d0d5dd;
+  --axis: #d0d5dd;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-tint: #e6f4f1;
+  --accent-tint-line: #99d5cb;
+  --accent-ink: #ffffff;
+  --good: #067647;
+  --bad: #d92d20;
+  --warn-bg: #fffaeb;
+  --warn-line: #fedf89;
+  --warn-ink: #93370d;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-float: 0 12px 24px rgba(16, 24, 40, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0c111d;
+    --surface: #161b26;
+    --surface-2: #1f242f;
+    --hover: #1a202b;
+    --track: #1f242f;
+    --ink: #f5f5f6;
+    --ink-2: #cecfd2;
+    --muted: #94969c;
+    --faint: #85888e;
+    --line: #2a303b;
+    --line-2: #1f242f;
+    --input-line: #333741;
+    --axis: #333741;
+    --accent: #2eb8a8;
+    --accent-hover: #4cc8b9;
+    --accent-tint: #0e2d2a;
+    --accent-tint-line: #1e5c55;
+    --accent-ink: #04201d;
+    --good: #47cd89;
+    --bad: #f97066;
+    --warn-bg: #2b1e07;
+    --warn-line: #5c3d0a;
+    --warn-ink: #fec84b;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-float: 0 12px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0c111d;
+  --surface: #161b26;
+  --surface-2: #1f242f;
+  --hover: #1a202b;
+  --track: #1f242f;
+  --ink: #f5f5f6;
+  --ink-2: #cecfd2;
+  --muted: #94969c;
+  --faint: #85888e;
+  --line: #2a303b;
+  --line-2: #1f242f;
+  --input-line: #333741;
+  --axis: #333741;
+  --accent: #2eb8a8;
+  --accent-hover: #4cc8b9;
+  --accent-tint: #0e2d2a;
+  --accent-tint-line: #1e5c55;
+  --accent-ink: #04201d;
+  --good: #47cd89;
+  --bad: #f97066;
+  --warn-bg: #2b1e07;
+  --warn-line: #5c3d0a;
+  --warn-ink: #fec84b;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-float: 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-hover: var(--hover);
+  --color-track: var(--track);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-input-line: var(--input-line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-tint-line: var(--accent-tint-line);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-line: var(--warn-line);
+  --color-warn-ink: var(--warn-ink);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Form controls share one look */
+.field {
+  width: 100%;
+  border: 1px solid var(--input-line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 16px; /* 16px stops iOS zooming on focus */
+  outline: none;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+@media (min-width: 47.5rem) {
+  .field {
+    font-size: 14px;
+  }
+}
+.field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.field:disabled {
+  background: var(--surface-2);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Dropdowns draw their own arrow, so it sits clear of the edge at every size and in both themes. */
+select.field {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398a2b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  text-overflow: ellipsis;
+}
+.field-lg {
+  font-size: 24px;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--input-line);
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--hover);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+/* A save button that has nothing left to save: tinted, reading "Saved". */
+.btn-saved,
+.btn-saved:disabled,
+.btn-saved:hover {
+  background: var(--accent-tint);
+  border-color: var(--accent-tint);
+  color: var(--accent);
+  opacity: 1;
+  box-shadow: none;
+}
+.btn-danger {
+  color: var(--bad);
+}
+.btn-sm {
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.chip {
+  border: 1px solid var(--input-line);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip:hover {
+  background: var(--hover);
+}
+.chip[aria-pressed="true"],
+.chip[aria-current="page"] {
+  background: var(--accent-tint);
+  border-color: var(--accent-tint-line);
+  color: var(--accent);
+}
+
+/* Segmented control: a grey track with the chosen option raised in white. */
+.seg {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--track);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg > button {
+  flex: none;
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.seg > button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.1);
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+
