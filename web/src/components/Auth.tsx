@@ -1,5 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
+import { Link, Navigate, Route, Routes } from 'react-router-dom'
+import Landing from '../pages/Landing'
 import { supabase } from '../lib/supabase'
 import { useSettings } from '../lib/api'
 import { ErrorBox, Field, Loading, Segmented } from './ui'
@@ -22,7 +24,15 @@ export function AuthGate({ children }: { children: (session: Session) => ReactNo
   }, [])
 
   if (session === undefined) return <Loading />
-  if (!session) return <SignedOut />
+  if (!session)
+    return (
+      <Routes>
+        <Route index element={<Landing />} />
+        <Route path="login" element={<SignedOut initial="signin" />} />
+        <Route path="request" element={<SignedOut initial="request" />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    )
   if (recovering) return <ChooseNewPassword onDone={() => setRecovering(false)} />
   return <>{children(session)}</>
 }
@@ -44,10 +54,10 @@ const redirectTo = () => window.location.origin + import.meta.env.BASE_URL
 
 type Mode = 'signin' | 'request' | 'reset'
 
-function SignedOut() {
-  const [mode, setMode] = useState<Mode>(() => (location.hash === '#request' ? 'request' : 'signin'))
+function SignedOut({ initial }: { initial: Mode }) {
+  const [mode, setMode] = useState<Mode>(initial)
   return (
-    <Centered wide={mode === 'request'}>
+    <Centered wide={mode === 'request'} back>
       <Branding sub={mode === 'request' ? 'Request driving lessons' : undefined} />
       {mode !== 'reset' && (
         <div className="mb-4">
@@ -218,10 +228,11 @@ function ChooseNewPassword({ onDone }: { onDone: () => void }) {
   )
 }
 
-export function Centered({ children, wide }: { children: ReactNode; wide?: boolean }) {
+export function Centered({ children, wide, back }: { children: ReactNode; wide?: boolean; back?: boolean }) {
   return (
-    <div className="flex min-h-dvh items-center justify-center px-4 py-8">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-3 px-4 py-8">
       <div className={`card w-full p-6 ${wide ? 'max-w-lg' : 'max-w-sm'}`}>{children}</div>
+      {back && <Link to="/" className="text-sm font-medium text-muted hover:text-accent">← Back to the website</Link>}
     </div>
   )
 }

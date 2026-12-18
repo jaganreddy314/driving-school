@@ -1,12 +1,28 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { check, supabase } from './supabase'
-import type { Availability, Booking, BookingWithNames, Busy, Instructor, Profile, Settings, Status, TimeOff } from './types'
+import type { Availability, Booking, BookingWithNames, Busy, Instructor, Package, Profile, PublicInstructor, Settings, Status, TimeOff } from './types'
 
 export function useSettings() {
   return useQuery({
     queryKey: ['settings'],
     queryFn: async () => check(await supabase.from('settings').select('*').single()) as Settings,
     staleTime: 5 * 60_000,
+  })
+}
+
+/** Rates for the website. Admins also get the hidden ones back. */
+export function usePackages() {
+  return useQuery({
+    queryKey: ['packages'],
+    queryFn: async () => check(await supabase.from('packages').select('*').order('sort').order('price')) as Package[],
+  })
+}
+
+/** Active instructors and their weekly hours, readable without signing in. */
+export function usePublicInstructors() {
+  return useQuery({
+    queryKey: ['public_instructors'],
+    queryFn: async () => check(await supabase.rpc('public_instructors')) as PublicInstructor[],
   })
 }
 
@@ -124,6 +140,13 @@ export const api = {
   },
   async deleteTimeOff(id: string) {
     check(await supabase.from('time_off').delete().eq('id', id))
+  },
+  async savePackage(p: Partial<Package>) {
+    if (p.id) check(await supabase.from('packages').update(p).eq('id', p.id))
+    else check(await supabase.from('packages').insert(p))
+  },
+  async deletePackage(id: string) {
+    check(await supabase.from('packages').delete().eq('id', id))
   },
   async saveSettings(s: Partial<Settings>) {
     check(await supabase.from('settings').update({ ...s, updated_at: new Date().toISOString() }).eq('id', true))

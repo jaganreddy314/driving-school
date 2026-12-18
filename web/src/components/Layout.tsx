@@ -30,6 +30,7 @@ export const GLYPH = {
   phone: <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />,
   pin: <><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></>,
   clock: <><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></>,
+  globe: <><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" /></>,
 }
 
 interface NavItem { to: string; label: string; glyph: ReactNode; end?: boolean; badge?: ReactNode }
@@ -56,6 +57,7 @@ function useNav() {
       ['Manage', [
         { to: '/instructors', label: 'Instructors', glyph: GLYPH.car },
         { to: '/settings', label: 'Settings', glyph: GLYPH.settings },
+        { to: '/site', label: 'Website', glyph: GLYPH.globe },
       ]],
     ]
     const tabs: NavItem[] = [
@@ -64,20 +66,21 @@ function useNav() {
       { to: '/requests', label: 'Requests', glyph: GLYPH.inbox, badge: <PendingBadge /> },
       { to: '/instructors', label: 'Instructors', glyph: GLYPH.car },
     ]
-    return { groups, tabs, more: [groups[1]![1][1]!, groups[2]![1][1]!] }
+    return { groups, tabs, more: [groups[1]![1][1]!, groups[2]![1][1]!, groups[2]![1][2]!] }
   }
   const groups: [string, NavItem[]][] = [
     ['Lessons', [
       { to: '/', label: 'My lessons', end: true, glyph: GLYPH.calendar },
       { to: '/book', label: 'Book a lesson', glyph: GLYPH.calendarPlus },
       { to: '/instructors', label: 'Instructors', glyph: GLYPH.car },
+      { to: '/site', label: 'School website', glyph: GLYPH.globe },
     ]],
   ]
   const tabs: NavItem[] = [
     { to: '/', label: 'Lessons', end: true, glyph: GLYPH.calendar },
     { to: '/instructors', label: 'Instructors', glyph: GLYPH.car },
   ]
-  return { groups, tabs, more: [] as NavItem[] }
+  return { groups, tabs, more: [groups[0]![1][3]!] }
 }
 
 function SchoolTile() {

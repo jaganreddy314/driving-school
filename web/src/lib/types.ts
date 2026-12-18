@@ -30,6 +30,31 @@ export interface Settings {
   min_notice_hours: number
   max_advance_days: number
   cancel_notice_hours: number
+  tagline: string | null
+  about: string | null
+  areas: string | null
+  address: string | null
+}
+
+export interface Package {
+  id: string
+  name: string
+  description: string | null
+  lessons: number
+  price: number
+  popular: boolean
+  sort: number
+  active: boolean
+}
+
+/** What the public website shows about an instructor: no contact details. */
+export interface PublicInstructor {
+  id: string
+  full_name: string
+  car: string | null
+  transmission: Transmission
+  bio: string | null
+  hours: { weekday: number; start: string; end: string }[]
 }
 
 export interface Instructor {

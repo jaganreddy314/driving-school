@@ -15,6 +15,7 @@ import People from './pages/People'
 import Schedule from './pages/Schedule'
 import Settings from './pages/Settings'
 import Account from './pages/Account'
+import Landing from './pages/Landing'
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, refetchOnWindowFocus: true, retry: 1 } },
@@ -59,6 +60,9 @@ function AppRoutes() {
   const { isAdmin } = useMe()
   return (
     <Routes>
+      <Route path="site" element={<Landing signedIn />} />
+      <Route path="login" element={<Navigate to="/" replace />} />
+      <Route path="request" element={<Navigate to="/" replace />} />
       <Route element={<Layout />}>
         <Route index element={isAdmin ? <AdminHome /> : <MyLessons />} />
         <Route path="book" element={<Book />} />

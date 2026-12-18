@@ -99,8 +99,8 @@ function InstructorDrawer({ instructor, hours, timeOff, onClose }: {
     for (const r of rows) if (r.end_time <= r.start_time) throw new Error(`${WEEKDAYS[r.weekday - 1]}: finish time must be after the start.`)
     const saved = await api.saveInstructor({ ...(instructor ? { id: instructor.id } : {}), ...f, phone: f.phone || null, email: f.email || null, car: f.car || null, bio: f.bio || null })
     await api.setAvailability(saved.id, rows)
-  }, [['instructors'], ['availability']])
-  const remove = useSave(() => api.deleteInstructor(instructor!.id), [['instructors'], ['availability'], ['time_off']])
+  }, [['instructors'], ['availability'], ['public_instructors']])
+  const remove = useSave(() => api.deleteInstructor(instructor!.id), [['instructors'], ['availability'], ['time_off'], ['public_instructors']])
 
   const setRow = (idx: number, patch: Partial<Row>) => setRows(rows.map((r, i) => (i === idx ? { ...r, ...patch } : r)))
 

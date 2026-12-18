@@ -4,7 +4,21 @@ People request lessons, an admin approves them, and approved students book lesso
 straight into an instructor's free times. Same stack and look as JK Bhairavi.
 
 - `web/` — React + Vite + TypeScript + Tailwind 4, TanStack Query, React Router (installable PWA)
-- `supabase/schema.sql` — tables, row-level security and the booking functions (already run on the `driving-school` project)
+- `supabase/schema.sql` — tables, row-level security and the booking functions
+- `supabase/migrations/002_marketing_site.sql` — rates, website text and the public instructor list (run after schema.sql; both already run on the `driving-school` project)
+
+## The website
+
+The home page (`/`) is a public marketing site for anyone who isn't signed in:
+headline and intro, **rates and lesson packages**, **instructors with their working days and hours**,
+what lessons include, how booking works, and contact details. Everything on it comes from the app:
+
+- **Settings → School & website**: name, headline, about text, areas covered, phone, email, address
+- **Settings → Rates**: add, edit, reorder, hide, or mark a package "Most popular"
+- **Instructors**: name, car, auto/manual, bio and weekly hours (phone and email are never shown publicly)
+
+The starter rates ($75 single lesson, $350 for 5, $650 for 10, $180 test day) are placeholders. Change them to yours.
+Sign in is at `/login`, request lessons at `/request`; signed-in users can open the site from **Website** in the menu.
 
 ## How it works
 
